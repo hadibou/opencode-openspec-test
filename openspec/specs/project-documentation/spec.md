@@ -8,7 +8,7 @@ Provide a human-readable entry point and architecture description for this docum
 
 ### Requirement: README documents purpose and test setup
 
-The repository SHALL provide `docs/README.md` as the primary entry point. It SHALL describe the project purpose, prerequisites, repository layout, and the exact documentation test command. It SHALL list every file in the documentation set with a repository-relative link, and SHALL link to `docs/agents-spec.md`.
+The repository SHALL provide `docs/README.md` as the primary entry point. It SHALL describe the project purpose, prerequisites, repository layout, and the exact documentation test command. It SHALL list every file in the documentation set with a repository-relative link, and SHALL link to `docs/agents-spec.md` and `docs/git-workflow.md`.
 
 #### Scenario: README structure
 
@@ -31,6 +31,7 @@ The repository SHALL provide `docs/README.md` as the primary entry point. It SHA
 - **WHEN** a reader opens the documentation set section in `docs/README.md`
 - **THEN** every Markdown file in `docs/` is listed with a repository-relative link
 - **AND** following the `agents-spec.md` entry resolves to `docs/agents-spec.md`
+- **AND** following the `git-workflow.md` entry resolves to `docs/git-workflow.md`
 
 #### Scenario: README workflow links to the agent specification
 
@@ -39,7 +40,7 @@ The repository SHALL provide `docs/README.md` as the primary entry point. It SHA
 
 ### Requirement: Architecture document describes components and test flow
 
-The repository SHALL provide `docs/architecture.md` describing the documentation-only system. It SHALL explain the roles of `docs/`, `openspec/`, `.opencode/`, and `scripts/`, how Markdown validation runs, and how a GitHub issue becomes an OpenSpec change. It SHALL link to `docs/README.md`.
+The repository SHALL provide `docs/architecture.md` describing the documentation-only system. It SHALL explain the roles of `docs/`, `openspec/`, `.opencode/`, and `scripts/`, how Markdown validation runs, and how a GitHub issue becomes an OpenSpec change. It SHALL link to `docs/README.md` and `docs/git-workflow.md`.
 
 #### Scenario: Architecture structure
 
@@ -69,6 +70,12 @@ The repository SHALL provide `docs/architecture.md` describing the documentation
 
 - **WHEN** a reader follows the README link in `docs/architecture.md`
 - **THEN** the link resolves to `docs/README.md` using a repository-relative path
+
+#### Scenario: Architecture links to the Git workflow
+
+- **WHEN** a reader follows a Git workflow link in `docs/architecture.md`
+- **THEN** the link resolves to `docs/git-workflow.md` using a repository-relative path
+- **AND** at least one such link appears in the introduction and at least one appears in the change workflow section
 
 ### Requirement: Issue and board tracking is described generically
 
@@ -101,7 +108,7 @@ All documentation files created or modified by this change SHALL use valid Markd
 #### Scenario: Documentation cross-references stay connected
 
 - **WHEN** the documentation set is checked after this change
-- **THEN** `docs/README.md` links to `docs/agents-spec.md`, and `docs/agents-spec.md` links back to `docs/README.md` and `docs/architecture.md` using repository-relative paths
+- **THEN** `docs/README.md` lists `docs/git-workflow.md`, `docs/architecture.md` links to `docs/git-workflow.md`, and `docs/git-workflow.md` links back to `docs/README.md`, `docs/architecture.md`, and `docs/agents-spec.md` using repository-relative paths
 
 #### Scenario: Repository test command succeeds
 
@@ -158,4 +165,61 @@ All documentation files created or modified by this change SHALL use valid Markd
 #### Scenario: Links are repository-relative
 
 - **WHEN** a link in `docs/agents-spec.md` is resolved
+- **THEN** it is a repository-relative path and its target exists in the repository
+
+### Requirement: Git workflow document describes branches and worktrees
+
+`docs/git-workflow.md` SHALL describe where work happens. It SHALL state that `main` is the default branch, that each issue is implemented on its own branch in an isolated Git worktree created from `main`, and that implementation never runs in the primary checkout.
+
+#### Scenario: Git workflow structure
+
+- **WHEN** a reader opens `docs/git-workflow.md`
+- **THEN** the file starts with exactly one H1 title and contains H2 sections for purpose, branches and worktrees, commits, pull requests, review and merge, and cleanup
+
+#### Scenario: Branch and worktree isolation is stated
+
+- **WHEN** a reader checks where implementation happens
+- **THEN** the document states that an issue is implemented on an issue-specific branch in its own worktree created from `main`
+- **AND** it states that the primary checkout is not used for implementation
+
+### Requirement: Git workflow document defines commits and pull requests
+
+`docs/git-workflow.md` SHALL describe how work is recorded and proposed. It SHALL state that commits are made on the issue branch and are traceable to the issue and its OpenSpec change, and that one pull request per issue carries the change for review.
+
+#### Scenario: Commit expectations are stated
+
+- **WHEN** a reader checks how work is committed
+- **THEN** the document states that commits are made on the issue-specific branch, stay focused on the change, and reference the issue or OpenSpec change so the history is traceable
+
+#### Scenario: Pull request is the review surface
+
+- **WHEN** a reader checks how completed work reaches review
+- **THEN** the document states that one pull request per issue links the issue and the OpenSpec change and is the surface on which review happens
+
+### Requirement: Git workflow document defines review, merge, and cleanup
+
+`docs/git-workflow.md` SHALL describe the gates and the end of the workflow. It SHALL state that review against the approved OpenSpec change and validation with `./scripts/test-md.sh` and strict OpenSpec validation pass before merge, and that merge is followed by archiving the change and removing the branch and worktree.
+
+#### Scenario: Merge gates are stated
+
+- **WHEN** a reader checks what must happen before work is merged
+- **THEN** the document states that the pull request is reviewed against the approved OpenSpec change and that `./scripts/test-md.sh` and `openspec validate --strict` pass before merge
+
+#### Scenario: Post-merge cleanup is stated
+
+- **WHEN** a reader checks what happens after merge
+- **THEN** the document states that the OpenSpec change is archived and the issue branch and its worktree are removed
+
+### Requirement: Git workflow document excludes environment-specific configuration
+
+`docs/git-workflow.md` SHALL describe the workflow without model or provider identifiers, absolute filesystem paths, the GitHub Project number, board status names, credentials, or environment-specific command wrappers. All links in the file SHALL be repository-relative.
+
+#### Scenario: No environment-specific values are documented
+
+- **WHEN** `docs/git-workflow.md` is checked for environment-specific values
+- **THEN** it contains no model or provider identifier, no absolute path such as a `C:` drive path, no project number, no board status name, and no credential
+
+#### Scenario: Links are repository-relative
+
+- **WHEN** a link in `docs/git-workflow.md` is resolved
 - **THEN** it is a repository-relative path and its target exists in the repository
