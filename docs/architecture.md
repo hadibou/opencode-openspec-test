@@ -1,6 +1,6 @@
 # Architecture
 
-This document describes the structure and workflow of this documentation-only test project. For setup and day-to-day commands, see [README.md](README.md).
+This document describes the structure and workflow of this documentation-only test project. For setup and day-to-day commands, see [README.md](README.md); for the branch, commit, and cleanup mechanics, see [git-workflow.md](git-workflow.md).
 
 ## Purpose
 
@@ -48,6 +48,6 @@ A change is considered validated when `./scripts/test-md.sh` succeeds and `opens
 
 Work begins as a GitHub issue. The issue is turned into an OpenSpec change with planning artifacts: a proposal explaining why the change is needed, a design recording decisions and trade-offs, specification deltas describing required behavior, and a task list. Implementation then updates the Markdown deliverables in `docs/` and ticks off tasks as they are completed.
 
-Before a change is finished, validation runs the project test command and the strict OpenSpec validation. The completed work is reviewed, merged, and the change is archived into the main specifications.
+Before a change is finished, validation runs the project test command and the strict OpenSpec validation. The completed work is reviewed, merged, and the change is archived into the main specifications. The Git steps behind that flow - the issue branch and worktree, commits, the pull request, the merge gates, and cleanup - are described in [git-workflow.md](git-workflow.md).
 
 GitHub issues and the GitHub Project board track the progress of each item generically. The board provides a visual overview of where an item stands, while the issue and the OpenSpec change directory hold the authoritative detail. The documentation deliberately avoids naming the board project number or its column names so that this file does not go stale when the board is reconfigured.

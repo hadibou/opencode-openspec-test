@@ -43,6 +43,7 @@ Every file below is part of the documentation set and is checked by the test scr
 | [README.md](README.md) | The entry point: project purpose, prerequisites, repository layout, and how to run the tests. |
 | [architecture.md](architecture.md) | Repository structure, test architecture, and how a change flows from issue to merge. |
 | [agents-spec.md](agents-spec.md) | The pipeline roles, what each consumes and produces, and the artifacts that carry handoffs. |
+| [git-workflow.md](git-workflow.md) | Branches and worktrees, commits, pull requests, review and merge, and cleanup after merge. |
 
 ## OpenSpec Workflow
 
